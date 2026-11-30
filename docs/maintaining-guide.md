@@ -71,10 +71,15 @@ verify its 31 entrances. The event grids, dispatch tables and collision patches
 match on the Japanese original, the v1.0.66 atlas baseline and v1.0.73. Portal
 coordinates select an exact floor image; sharing a room does not mean one gate
 owns that room. Entrance markers do not assert that a gate is currently unlocked.
-Hidden Gate is unused content in both checked discs. Its destination has an
-empty event script, so the retained Darkdrium dialogue is not a playable boss
-event. Its encounter records remain visible on the unused-content page but
-are excluded from monster acquisition lists. See [the native audit](hidden-gate-evidence.md).
+Hidden Gate is unused content in the original Japanese game and the checked
+v1.0.73 disc: the destination has an empty event script, so the retained
+Darkdrium dialogue is not a playable boss event in those versions.
+[Enhanced v1.0.75 restores the gate and encounter](https://github.com/dqm-psx/patch/releases/tag/v1.0.75).
+The guide may acknowledge that restoration, but must not publish its entrance,
+unlock requirements, or discovery clues for now. Keep the older encounter
+records labeled as original data and excluded from current monster acquisition
+lists; `restoredIn` adds the current-edition notice while `availability: unused`
+retains their historical-data status. See [the native audit](hidden-gate-evidence.md).
 
 Gate pages show entrance and final-area maps together. Final destinations come
 from the native terminal table, including Farm Gate's return to the Young

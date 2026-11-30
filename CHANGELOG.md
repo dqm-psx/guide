@@ -19,6 +19,13 @@ unreleased work-in-progress validated with `npm test` (98 unit + 151 browser).
 
 ## [Unreleased]
 
+### Changed — Hidden Gate restoration notice
+
+- Acknowledge the Hidden Gate restoration in Enhanced v1.0.75 without revealing
+  its entrance, requirements, or discovery clues. Distinguish older original-game
+  records from the restored content instead of describing the current patch as
+  inaccessible.
+
 ### Changed — CI and test suite shape
 
 - CI runs once per change: the workflow triggered on both `push` and

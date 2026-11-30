@@ -1,9 +1,25 @@
 # Hidden Gate and the retained Nameless Place scene
 
-Hidden Gate is retained, unused gate data, with no normal hub entrance or
-working final boss event. The original Japanese game and the authenticated
-Current v1.0.73 patch have the same portal dispatchers, gate definition, empty
-terminal event setup and inactive terminal map grid. A retained internal gate
+## Enhanced v1.0.75 restoration
+
+The Hidden Gate and its Darkdrium encounter are restored in
+[Enhanced v1.0.75](https://github.com/dqm-psx/patch/releases/tag/v1.0.75).
+The guide acknowledges the restoration without publishing its entrance,
+unlock requirements, or discovery clues. Translation only preserves the
+original unused state.
+
+The audit below covers the original Japanese game and Current v1.0.73. Its
+records describe those versions; they are not measurements of the restored
+v1.0.75 dungeon. Historical records retain `availability: unused`, while
+`restoredIn` supplies the separate current-edition notice. This prevents
+older encounter data from being promoted into verified current hunting routes.
+
+## Original game and Current v1.0.73 audit
+
+In these checked versions, Hidden Gate is retained, unused gate data, with no
+normal hub entrance or working final boss event. The original Japanese game
+and the authenticated Current v1.0.73 patch have the same portal dispatchers,
+gate definition, empty terminal event setup and inactive terminal map grid. A retained internal gate
 selector can pass gate ID 32 to the constructor; that does not establish a
 normal gameplay unlock. These checks do not claim that forced or debug access
 is impossible.
@@ -105,7 +121,7 @@ formation 1. Its native identity bytes are `0A 10`: family 10/member 16,
 There is no scene call to this retained formation. Neither its identity nor
 its numerical parameters should be presented as a verified Darkdrium fight.
 
-The guide's previous assertion that the Nameless Place encounter “can be
-fought” was unsupported. The character page should label these lines as unused
-dialogue, and the gate page should identify unused content with no normal
-entrance rather than give players a supposed hidden unlock requirement.
+For the original game and Current v1.0.73, the guide's previous assertion
+that the Nameless Place encounter “can be fought” was unsupported. These
+records remain labeled as original unused data. The separate v1.0.75 notice
+acknowledges the Enhanced restoration without giving discovery instructions.

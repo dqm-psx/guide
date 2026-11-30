@@ -3,43 +3,44 @@ let url;
 test.beforeAll(async () => {url=await (await import('../helpers/modes')).startGuideServer();});
 test.afterAll(async () => {await (await import('../helpers/modes')).stopGuideServer();});
 
-test('retained gate records and dialogue are clearly separated from playable gates',async ({page})=>{
+test('restored gate notice preserves the entrance hunt and labels original records',async ({page})=>{
   await page.goto(url+'#field-guide?kind=location&game=dqm1');
   const directory=page.locator('#guide-directory');
-  await expect(directory.getByRole('heading',{name:'Unused content',exact:true})).toBeVisible();
+  await expect(directory.getByRole('heading',{name:'Restored in Enhanced',exact:true})).toBeVisible();
   await expect(directory.locator('.town-gates a[href*="location-hidden-gate"]')).toHaveCount(0);
   await directory.locator('a[href*="entry=location-hidden-gate"]').click();
-  await expect(page.locator('.article-lead')).toContainText('not a gate you can unlock');
-  await expect(page.locator('#location-encounters h3')).toHaveText('Unused encounter records');
+  await expect(page.locator('.article-lead')).toContainText('restored in Enhanced v1.0.75');
+  await expect(page.locator('.article-lead')).toContainText('entrance is left for you to discover');
+  await expect(page.locator('#location-encounters h3')).toHaveText('Original encounter records');
   await expect(page.locator('#location-encounters tbody tr')).toHaveCount(4);
   await expect(page.locator('.gate-generation')).toContainText('49F');
   await expect(page.locator('.gate-generation')).toContainText('50F');
   await expect(page.locator('.gate-generation')).toContainText('39F');
-  await expect(page.locator('.location-map-section[data-map-role="final"]')).toHaveAccessibleName(/^Unused final area/);
+  await expect(page.locator('.location-map-section[data-map-role="final"]')).toHaveAccessibleName(/^Original final area/);
   await expect(page.locator('.location-map-section[data-map-role="entrance"]')).toHaveCount(0);
   await page.locator('#guide-article a[href*="entry=boss-darkdrium"]').first().click();
-  await expect(page.locator('.article-lead')).toContainText('cannot be fought there during normal play');
+  await expect(page.locator('.article-lead')).toContainText('Enhanced v1.0.75');
   await expect(page.locator('.character-dialogue')).toBeVisible();
 });
 
-test('atlas labels retained maps and encounter pools as unused',async ({page})=>{
+test('atlas labels original records separately from the Enhanced restoration',async ({page})=>{
   await page.goto(url+'#atlas?tab=encounters&area=terry-122&q=Hidden');
-  await expect(page.locator('#atlas-detail')).toContainText('Unused encounter records');
-  await expect(page.locator('#atlas-index a[aria-current="true"]')).toContainText('Unused content');
+  await expect(page.locator('#atlas-detail')).toContainText('Original encounter records');
+  await expect(page.locator('#atlas-index a[aria-current="true"]')).toContainText('restored in Enhanced');
   await page.locator('#atlas-pool').selectOption('terry-125');
-  await expect(page.locator('#atlas-detail')).toContainText('not accessible in the Japanese game or English patch');
+  await expect(page.locator('#atlas-detail')).toContainText('entrance is left for you to discover');
   await page.goto(url+'#atlas?map=map-101-0&q=Nameless');
-  await expect(page.locator('#atlas-detail .atlas-caption')).toContainText('Unused content');
-  await expect(page.locator('#atlas-index a[aria-current="true"]')).toContainText('Unused content');
+  await expect(page.locator('#atlas-detail .atlas-caption')).toContainText('restored in Enhanced');
+  await expect(page.locator('#atlas-index a[aria-current="true"]')).toContainText('restored in Enhanced');
 });
 
-test('Terry’s postgame chapter includes the unused area with its status explained',async({page})=>{
+test('Terry’s postgame chapter mentions restoration without entrance directions',async({page})=>{
   await page.addInitScript(()=>localStorage.setItem('dqm-guide-story-spoilers','show'));
   await page.goto(url+'#field-guide?kind=story&game=dqm1&entry=story-terry-postgame');
   const chapter=page.locator('.walk-part').filter({has:page.locator('#story-terry-postgame')});
   await expect(chapter).toContainText('Watabou');
-  await expect(chapter).toContainText('Unused content: the Hidden Gate / Nameless Place');
-  await expect(chapter).toContainText('no normal entrance or working boss event');
+  await expect(chapter).toContainText('Enhanced v1.0.75');
+  await expect(chapter).toContainText('entrance is left for you to discover');
   await expect(chapter.locator('a[href*="map-101-0"]').first()).toBeVisible();
   await expect(chapter.locator('a[href*="entry=boss-darkdrium"]').first()).toBeVisible();
   await expect(chapter.locator('a[href*="entry=location-hidden-gate"]').first()).toBeVisible();

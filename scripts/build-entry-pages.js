@@ -153,7 +153,7 @@ function addEntryPages(assets) {
         const map=entrance ? maps.get(entrance.map) : place;
         const caption=entrance ? link('places/'+place.id+'/#'+map.id,map.title+(entrance.floor ? ' · '+entrance.floor : '')) : mapLink(map);
         return '<figure class="entry-gate-map" data-map-role="'+(entrance?'entrance':'final')+'"><figcaption><strong>'+
-          (entrance?'Entrance':row.availability==='unused'?'Unused final area':'Final area')+'</strong> · '+caption+'</figcaption>'+
+          (entrance?'Entrance':row.restoredIn?'Original final area':row.availability==='unused'?'Unused final area':'Final area')+'</strong> · '+caption+'</figcaption>'+
           markedMap(map,entrance?[entrance]:[],true)+'</figure>';
       });
       return '<section class="location-maps" aria-label="Gate maps">'+
@@ -229,10 +229,10 @@ function addEntryPages(assets) {
       return escape([readable[game], location.name, location.floors].filter(Boolean).join(' · '))+' — '+monsters.join(', ');
     })).filter(Boolean);
   }
-  function gateEncounterTable(groups,unused=false) {
+  function gateEncounterTable(groups,unused=false,restored=false) {
     const rows=Object.entries(groups || {}).flatMap(([game,ids])=>ids.map(id=>encounters.get(game+'/'+id)))
       .filter(Boolean).map(({location,monsters})=>'<tr><th scope="row">'+escape(location.floors)+'</th><td>'+monsters.join(' · ')+'</td></tr>');
-    return rows.length ? '<section id="location-encounters" class="entry-gate-encounters"><h2>'+(unused?'Unused encounter records':'Wild encounters')+'</h2>'+
+    return rows.length ? '<section id="location-encounters" class="entry-gate-encounters"><h2>'+(restored?'Original encounter records':unused?'Unused encounter records':'Wild encounters')+'</h2>'+
       '<table><thead><tr><th>Floors</th><th>Wild monsters</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></section>' : '';
   }
   function battleList(groups) {
@@ -283,7 +283,7 @@ function addEntryPages(assets) {
     const gateSummary=gate ? '<div class="entry-gate-summary"><div class="entry-gate-overview"><h1>'+escape(row.title)+'</h1>'+entryNames(row)+
       paragraph(db.DQMLocations.leadFor(row))+gateFacts(row,routeData)+locationCharacters(row)+
       (gateLinks.length ? '<nav class="entry-gate-links" aria-label="Related guide entries">'+gateLinks.join('')+'</nav>' : '')+
-      '</div>'+gateEncounterTable(routeData.encounters,row.availability==='unused')+'</div>' : '';
+      '</div>'+gateEncounterTable(routeData.encounters,row.availability==='unused',row.restoredIn)+'</div>' : '';
     const mapsAndFloors=gate ? '<div class="entry-gate-content">'+locationMaps(row)+db.DQMGateGeneration.render(row.id,{escape,headingLevel:2})+'</div>' : locationMaps(row);
     const calculatorLink=db.DQMMechanicsIndex.articleTool(row.id,escape);
     add('articles',row.id,row.title,db.DQMLocations.leadFor(row),gateSummary+fullWalk+identity+itemFacts+calculatorLink+db.DQMArticleSections(row,escape,text=>articleProse(row,text),2,null,{
