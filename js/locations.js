@@ -59,7 +59,27 @@
     const restored=id==='location-hidden-gate';
     WORLD_GUIDE.entries.push({id,kind:'location',game:'dqm1',campaigns:['terry'],title:name,aliases,region:'GreatTree',
       ...(unused ? {availability:'unused'} : {}),
-      ...(restored ? {restoredIn:'Enhanced v1.0.75'} : {}),
+      ...(restored ? {restoredIn:'Enhanced v1.0.75',sections:[
+        {id:'hidden-gate-background',title:'The mystery of the unused Game Boy gate',paragraphs:[
+          'The mystery goes back to the original Game Boy adventure. Its cartridge contains an unused 99-floor gate, inaccessible through ordinary play. Players using cheat codes could explore it all the way down, only to find an empty boss chamber. AJackson’s strategy guide noted that the room resembled the place where Darkdrium was fought in Dragon Quest VI, and listed him as its possible intended boss. That connection remains an inference; the original developers’ complete plan is unknown.',
+          'Darkdrium was obtainable in the Game Boy game through breeding DeathMore’s final form with Watabou. The unused gate hinted at another possibility: meeting him at the end of a dungeon of his own.'
+        ],sources:[
+          {label:'AJackson’s Game Boy strategy guide',url:'https://gamefaqs.gamespot.com/gbc/197155-dragon-warrior-monsters/faqs/6849'},
+          {label:'Game Boy Darkdrium breeding',url:'https://dqm.mtwildwood.net/dwm/monsters/darkdrium/'}
+        ]},
+        {id:'hidden-gate-playstation',title:'What survives on PlayStation',paragraphs:[
+          'Hidden Gate is a 50-floor dungeon left unfinished in the Japanese PlayStation game, with its own terrain, monsters and a final chamber called Nameless Place. Alongside the unfinished dungeon are the final room, character sprites and dialogue written specifically for Darkdrium’s encounter. His introduction and challenge were already on the Japanese disc, in a part of Terry’s adventure that ordinary play could not reach.'
+        ],sources:[
+          {label:'Hidden Gate FAQ',url:'https://dqm-psx.github.io/#hidden-gate'}
+        ]},
+        {id:'hidden-gate-restoration',title:'What Enhanced restores',paragraphs:[
+          'Available since v1.0.75, Enhanced makes that journey playable and puts Darkdrium at its end. The restoration preserves the surviving maps and dialogue while supplying the missing entrance, event connections and a new boss encounter. Those finishing touches are the patch’s own work, rather than a claim to reproduce the original developers’ unknown plan.',
+          'We’ve actually hidden it. Good luck finding it!'
+        ],sources:[
+          {label:'Hidden Gate FAQ',url:'https://dqm-psx.github.io/#hidden-gate'},
+          {label:'v1.0.75 release notes',url:'https://github.com/dqm-psx/patch/releases/tag/v1.0.75'}
+        ]}
+      ]} : {}),
       summary:restored ? 'The Hidden Gate is restored in Enhanced v1.0.75. Its entrance is left for you to discover.' : unused ? 'Unused content retained in the original Japanese game and the English patch. There is no normal entrance or working boss event; this is not a gate you can unlock.' :
         unverifiedEntrances.has(id) ? 'An entrance for this gate has not been verified. Its recorded wild monsters are '+levelRange+'.' :
         quest?.summary || 'Wild monsters in this gate are '+levelRange+'.',levelRange,

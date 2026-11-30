@@ -7,7 +7,7 @@ globalThis.FIELD_GUIDE = {
     "translation_revision": "a5b29b8686d49453f5a47c0dbef7b326a2bf810a",
     "patch_version": "v1.0.73",
     "disc_sha256": "c7fd48e4decd7747a3e8b72ff052960b4ae0943ad61b6a95c57c946791cba812",
-    "release_url": "https://github.com/phakic/DQM-1-2-PSX-translation/releases/tag/v1.0.73",
+    "release_url": "https://github.com/dqm-psx/patch/releases/tag/v1.0.73",
     "scope": "Item attributes, base prices and 18 fixed-town shop inventories and Terry’s gate shop checked against the v1.0.73 PSX disc. Town stock can change with story progress. The item directory also covers story gifts, arena rewards, fixed chests and random Magic Key treasure.",
     "source_ids_note": "Item and dialogue IDs identify rows in the public translation catalog. PSX shop IDs identify the archive scene and byte offset of a stock list.",
     "skill_requirements": "Minimum level and stats for 169 PSX skill-learning records, checked against v1.0.73. Species, inheritance and skill evolution determine eligibility."
@@ -3121,11 +3121,11 @@ globalThis.FIELD_GUIDE = {
       "id": "field-movement-settings",
       "game": "both",
       "title": "Movement, running and field abilities",
-      "summary": "Enhanced lets you run with R1 and choose your movement speed. In both downloads, Cobi and Tara use Triangle for the field abilities they unlock during the story.",
+      "summary": "Both downloads preserve the original hidden movement mode. Enhanced also adds R1 running and speed settings. Cobi and Tara use Triangle for the field abilities they unlock during the story.",
       "details": [],
       "source_ids": [
         "Japanese PS1 map movement selector 0x8005EA1C and step tables 0x800BC118–0x800BC14E · v55 walking-speed investigation",
-        "v1.0.73 release README · Movement Settings",
+        "v1.0.73 release README · Movement Settings and Sanic instructions",
         "s004d6000_065a",
         "s003b7800_0dab",
         "s003b7800_1201",
@@ -3152,11 +3152,31 @@ globalThis.FIELD_GUIDE = {
         "cross water",
         "break rocks",
         "fly",
-        "field abilities"
+        "field abilities",
+        "Sanic",
+        "Minisan",
+        "みんさん",
+        "hidden movement mode",
+        "Square"
       ],
       "kind": "mechanic",
       "spoiler": "none",
       "sections": [
+        {
+          "id": "sanic",
+          "title": "The original hidden movement mode: Sanic",
+          "paragraphs": [
+            "The Japanese PlayStation game has a hidden faster movement mode associated with the hero name みんさん. Both Enhanced and Translation only preserve access to it with the English name Sanic.",
+            "Name your hero exactly Sanic, with a capital S, then hold Square while changing areas to activate the mode. Existing saves using the original Japanese trigger still work.",
+            "The separate walking and R1 speed settings below are an additional Enhanced feature. When the hidden mode is active, those settings use its faster pace as their base."
+          ],
+          "sources": [
+            {
+              "label": "v1.0.73 release README",
+              "url": "https://github.com/dqm-psx/patch/releases/tag/v1.0.73"
+            }
+          ]
+        },
         {
           "id": "running",
           "title": "Set your walking and running speeds",

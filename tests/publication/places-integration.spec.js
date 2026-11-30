@@ -71,6 +71,10 @@ test('published restored gate notice preserves the entrance hunt and original re
     await page.goto(url+'articles/location-hidden-gate/');
     await expect(page.locator('.entry-content')).toContainText('restored in Enhanced v1.0.75');
     await expect(page.locator('.entry-content')).toContainText('entrance is left for you to discover');
+    await expect(page.locator('#article-section-hidden-gate-background').locator('..')).toContainText('That connection remains an inference');
+    await expect(page.locator('#article-section-hidden-gate-playstation').locator('..')).toContainText('50-floor dungeon');
+    await expect(page.locator('#article-section-hidden-gate-restoration').locator('..')).toContainText('the patch’s own work');
+    await expect(page.locator('a[href="https://dqm-psx.github.io/#hidden-gate"]').first()).toBeVisible();
     await expect(page.locator('.entry-gate-label,.entry-gate-pin')).toHaveCount(0);
     await expect(page.locator('#location-encounters h2')).toHaveText('Original encounter records');
     await expect(page.locator('#location-encounters tbody tr')).toHaveCount(4);
