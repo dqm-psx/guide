@@ -96,9 +96,10 @@
     area.group=group;
     area.pool=pool;
   }
+  const availabilityLabel = row => row?.restoredIn ? 'Original data · restored in Enhanced' : row?.availability==='unused' ? 'Unused content' : '';
   function subtitle(row, list = true) {
     if (row.roster) return names[row.game] + (row.floors ? ' · '+ row.floors : '')+
-      (context.locationForEncounter(row.game,row.context)?.availability==='unused' ? ' · Unused content' : '');
+      (availabilityLabel(context.locationForEncounter(row.game,row.context)) ? ' · '+availabilityLabel(context.locationForEncounter(row.game,row.context)) : '');
     const place = places.get(row.placeId || row.id);
     const region = row.scene >= 6 && row.scene <= 11 ? maps.get('map-6-0').title :
       [12,13,14,15,16,21].includes(row.scene) ? maps.get('map-12-0').title :
@@ -106,7 +107,7 @@
     return [region && region !== row.title && !row.title.startsWith(region + ' ') ? region : '',
       place.locationNumber ? 'Location '+place.locationNumber : '',
       list && place.layouts.length > 1 ? place.layouts.length+' layouts' : '',
-      context.locationForMap(row.id)?.availability==='unused' ? 'Unused content' : ''].filter(Boolean).join(' · ');
+      availabilityLabel(context.locationForMap(row.id))].filter(Boolean).join(' · ');
   }
   const poolTerms = area => searchText([area.title,area.floors || '',names[area.game]].join(' '));
   const poolMatches = (area,q) => !q || poolTerms(area).includes(q) || area.search.includes(q);
@@ -138,7 +139,7 @@
     const links=visible.map(r=>{
       const dest = isMap ? r : choice(r,q);
       const note=isMap ? subtitle(r) : names[dest.game]+(r.pools.length>1 ? ' · '+r.pools.length+' pools' : dest.floors ? ' · '+dest.floors : '')+
-        (context.locationForEncounter(dest.game,dest.context)?.availability==='unused' ? ' · Unused content' : '');
+        (availabilityLabel(context.locationForEncounter(dest.game,dest.context)) ? ' · '+availabilityLabel(context.locationForEncounter(dest.game,dest.context)) : '');
       const link='<a href="' + safe(href({[key]:dest.id,variant:''})) + '"' +
         (selected===r ? ' aria-current="true"' : '') + '><span>'+safe(r.title)+'</span>'+
         (note ? '<small>'+safe(note)+'</small>' : '')+'</a>';
@@ -333,7 +334,7 @@
         const requested=placeId(map)===placeId(selected);
         return [placeId(map),{map:requested ? selected : maps.get(choiceTarget(map)),
           variant:requested ? variant : '',prefix:prefix+'-'+i,
-          caption:entrance ? 'Entrance' : gate.availability==='unused' ? 'Unused final area' : 'Final area',role:entrance ? 'entrance' : 'final'}];
+          caption:entrance ? 'Entrance' : gate.restoredIn ? 'Original final area' : gate.availability==='unused' ? 'Unused final area' : 'Final area',role:entrance ? 'entrance' : 'final'}];
       }));
       root.innerHTML=Array.from(panels,([id,panel])=>'<section class="location-map-section" data-map-place="'+safe(id)+
         '" data-map-role="'+panel.role+'" aria-label="'+panel.caption+' · '+safe(panel.map.title)+'" tabindex="-1"'+
@@ -404,7 +405,7 @@
     const ownerLink=owner && !window.DQMField.guarded(owner) ? '<div class="map-notes"><p><a href="'+safe(articleHref(owner))+'">'+safe(owner.title)+' guide and maps</a></p></div>' : '';
     const alternateNames=owner && !window.DQMField.guarded(owner) ? DQMEntryNames.aliasesMarkup({...owner,title:row.title},{escape:safe}) : '';
     el('atlas-detail').innerHTML='<div class="atlas-caption"><div><small>'+safe(subtitle(row))+'</small><h3 id="atlas-location" tabindex="-1">'+safe(row.title)+'</h3>'+alternateNames+'</div>'+selector+'</div>'+
-      (owner?.availability==='unused' ? '<p class="map-notes">Unused encounter records. This gate is not accessible in the Japanese game or English patch.</p>' : '')+
+      (owner?.restoredIn ? '<p class="map-notes">Original encounter records from before the Enhanced v1.0.75 restoration. The Hidden Gate is restored in Enhanced; its entrance is left for you to discover.</p>' : owner?.availability==='unused' ? '<p class="map-notes">Unused encounter records. This gate is not accessible in the Japanese game or English patch.</p>' : '')+
       '<div class="encounters"><ul aria-label="Wild monsters">'+entries.map(([id,levels])=>
         '<li>'+spriteLabel(id,GUIDE_REFERENCE.species[id].display_name)+(levels.size ? '<small>Lv. '+[...levels].sort((a,b)=>a-b).join(', ')+'</small>' : '')+'</li>').join('')+'</ul></div>'+ownerLink;
     el('atlas-pool')?.addEventListener('change', e=>{

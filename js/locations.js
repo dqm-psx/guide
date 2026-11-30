@@ -56,13 +56,15 @@
     const quest=WORLD_GUIDE.entries.find(row=>row.id===questId);
     const id=sideId(slug);
     const unused=globalThis.GATE_GENERATION?.entries[id]?.availability==='unused';
+    const restored=id==='location-hidden-gate';
     WORLD_GUIDE.entries.push({id,kind:'location',game:'dqm1',campaigns:['terry'],title:name,aliases,region:'GreatTree',
       ...(unused ? {availability:'unused'} : {}),
-      summary:unused ? 'Unused content retained in the original Japanese game and the English patch. There is no normal entrance or working boss event; this is not a gate you can unlock.' :
+      ...(restored ? {restoredIn:'Enhanced v1.0.75'} : {}),
+      summary:restored ? 'The Hidden Gate is restored in Enhanced v1.0.75. Its entrance is left for you to discover.' : unused ? 'Unused content retained in the original Japanese game and the English patch. There is no normal entrance or working boss event; this is not a gate you can unlock.' :
         unverifiedEntrances.has(id) ? 'An entrance for this gate has not been verified. Its recorded wild monsters are '+levelRange+'.' :
         quest?.summary || 'Wild monsters in this gate are '+levelRange+'.',levelRange,
       related:unused ? ['boss-darkdrium'] : quest ? [quest.id] : [],
-      details:unused ? ['Nameless Place retains Darkdrium’s dialogue, but its event script is empty.'] : [], spoiler:unused ? 'ending' : quest?.spoiler || 'story',
+      details:restored ? ['The original Japanese game and Translation only retain the unused version. The tables and map below describe the original unused data, not a walkthrough for the restored dungeon.'] : unused ? ['Nameless Place retains Darkdrium’s dialogue, but its event script is empty.'] : [], spoiler:unused ? 'ending' : quest?.spoiler || 'story',
       source_ids:quest?.source_ids || []});
     FIELD_ROUTES.routes[id]={encounters:{terry:contexts}};
   }
@@ -99,8 +101,10 @@
         return '<li>'+entryLink(row.id)+(hidden(row) ? '' : '<small>'+info+'</small>')+'</li>';
       });
       const extraGates=[...unverifiedEntrances].filter(id=>byId.has(id));
-      const extraSections=[['Unused content',true],['Unverified entrance',false]].map(([label,unused])=>{
-        const ids=extraGates.filter(id=>(byId.get(id).availability==='unused')===unused);
+      const extraSections=[['Restored in Enhanced',row=>row.restoredIn],
+        ['Unused content',row=>!row.restoredIn && row.availability==='unused'],
+        ['Unverified entrance',row=>!row.restoredIn && row.availability!=='unused']].map(([label,include])=>{
+        const ids=extraGates.filter(id=>include(byId.get(id)));
         return ids.length ? heading(label)+compact(ids.map(id=>entryLink(id))) : '';
       }).join('');
       return heading('Home and GreatTree')+compact([entryLink('location-terry-home'),mapLink('map-6-0')+' · Town map and rooms'])+
