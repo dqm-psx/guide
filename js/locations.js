@@ -64,7 +64,7 @@
         unverifiedEntrances.has(id) ? 'An entrance for this gate has not been verified. Its recorded wild monsters are '+levelRange+'.' :
         quest?.summary || 'Wild monsters in this gate are '+levelRange+'.',levelRange,
       related:unused ? ['boss-darkdrium'] : quest ? [quest.id] : [],
-      details:restored ? ['The original Japanese game and Translation only retain the unused version. The tables and map below describe the original unused data, not a walkthrough for the restored dungeon.'] : unused ? ['Nameless Place retains Darkdrium’s dialogue, but its event script is empty.'] : [], spoiler:unused ? 'ending' : quest?.spoiler || 'story',
+      details:restored ? ['The original Japanese game and Translation only retain the unused version. The tables and map describe the original unused data, not a walkthrough for the restored dungeon.'] : unused ? ['Nameless Place retains Darkdrium’s dialogue, but its event script is empty.'] : [], spoiler:unused ? 'ending' : quest?.spoiler || 'story',
       source_ids:quest?.source_ids || []});
     FIELD_ROUTES.routes[id]={encounters:{terry:contexts}};
   }
