@@ -448,9 +448,19 @@
       const relatedMarkup = (profileLinks.length || relatedWithoutContacts.length ? '<div class="article-related"><h3>Related entries</h3>' +
         relatedWithoutContacts.map(r => '<a href="' + linked(p, {entry:r.id}) + '">' + safe(safeTitle(r)) + '</a>').join('') +
         profileLinks.map(m => '<a href="#monster?id=' + m.index + '">' + safe(m.display_name) + '</a>').join('') + '</div>' : '');
-      if (gate) heading = '<div class="gate-summary"><header class="gate-overview">'+heading+
-        (lead ? '<p class="article-lead">'+linkedProse(lead,row,routeData,p)+'</p>' : '')+
-        routeFacts(row,routeData,p)+locationCharacters(row,p)+relatedMarkup+'</header>'+routeMarkup(row,routeData,p)+'</div>';
+      const leadingSections = gate && row.id==='location-hidden-gate';
+      const sectionsMarkup = DQMArticleSections(row,safe,line=>linkedProse(line,row,routeData,p),3,p.get('game'),{
+        compactContents:matchMedia('(max-width:600px)').matches,
+        hiddenSection:section=>sectionGuarded(row,section),
+        sectionHref:id=>route(new URLSearchParams({...Object.fromEntries(p),section:id})),
+        articleLink:id=>byId.has(id) ? '<a href="'+linked(p,{entry:id})+'">'+safe(safeTitle(byId.get(id)))+'</a>' : ''
+      });
+      if (gate) {
+        const introduction = heading+(lead ? '<p class="article-lead">'+linkedProse(lead,row,routeData,p)+'</p>' : '');
+        const references = routeFacts(row,routeData,p)+locationCharacters(row,p)+relatedMarkup;
+        heading = leadingSections ? introduction+sectionsMarkup+references+routeMarkup(row,routeData,p) :
+          '<div class="gate-summary"><header class="gate-overview">'+introduction+references+'</header>'+routeMarkup(row,routeData,p)+'</div>';
+      }
       body = (item ? DQMItemIndex.itemFacts(row,itemOptions) : art + (!gate && lead ? '<p class="article-lead">' + linkedProse(lead,row,routeData,p) + '</p>' : '')) +
         DQMRecruitmentUI.markup(row) +
         DQMMechanicsIndex.articleTool(row.id,safe) +
@@ -460,12 +470,7 @@
         (gate ? globalThis.DQMGateGeneration?.render(row.id,{escape:safe}) || '' : '')+
         (gate ? '</div>' : '')+
         (!gate ? locationCharacters(row,p) : '')+
-        DQMArticleSections(row,safe,line=>linkedProse(line,row,routeData,p),3,p.get('game'),{
-          compactContents:matchMedia('(max-width:600px)').matches,
-          hiddenSection:section=>sectionGuarded(row,section),
-          sectionHref:id=>route(new URLSearchParams({...Object.fromEntries(p),section:id})),
-          articleLink:id=>byId.has(id) ? '<a href="'+linked(p,{entry:id})+'">'+safe(safeTitle(byId.get(id)))+'</a>' : ''
-        }) +
+        (leadingSections ? '' : sectionsMarkup) +
         DQMNicknameMarkup(row,safe,id => '<a href="'+linked(p,{entry:id})+'">'+safe(safeTitle(byId.get(id)))+'</a>') +
         (details.length ? '<'+stepsTag+' class="article-steps">' + details.map(line => '<li>' + linkedProse(line,row,routeData,p) + '</li>').join('') + '</'+stepsTag+'>' : '') +
         (stageLinks.length ? '<nav class="quest-chapters" aria-label="Walkthrough chapters"><strong>'+safe(games[row.game])+' walkthrough</strong> · '+
